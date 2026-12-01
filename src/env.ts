@@ -5,7 +5,7 @@
  * Typed environment bindings for the Cofferdam Self attester Worker.
  *
  * Mirrors the `vars` and secrets declared in `wrangler.jsonc`. This Worker
- * has one job (gate and sign bind messages and ceremony co-signs), zero
+ * gates and signs bind messages and ceremony co-signs and evaluates the pepper, with zero
  * resource bindings (KV/R2/D1/services) and two egresses: read-only JSON-RPC
  * to Celo for the bind gate, and, only under `CEREMONY_SIGNER=cdp`, CDP's
  * REST API for the ceremony's typed-data signature (`src/cdp/`, decision
@@ -95,6 +95,15 @@ export interface Env {
    */
   CEREMONY_CDP_ADDRESS?: string;
 
+  /**
+   * The generation's pepper key by name: Poseidon2 of its public key, as 0x + 64
+   * hex, what the generation's `CofferdamZKPassportPepperAdapter` pins (decision
+   * 0080, P8). Not a secret. Without it or its secret `evaluatePepper` refuses
+   * with `PEPPER_NOT_CONFIGURED`; a secret that is not this key,
+   * `PEPPER_KEY_MISMATCH`.
+   */
+  PEPPER_KEY_HASH?: string;
+
   // ── secrets (set via `wrangler secret put NAME`) ────────────────
 
   /**
@@ -131,4 +140,14 @@ export interface Env {
   CDP_API_KEY_ID?: string;
   CDP_API_KEY_SECRET?: string;
   CDP_WALLET_SECRET?: string;
+
+  /**
+   * The generation's pepper key (decision 0080, P8): a BabyJubJub scalar below
+   * the subgroup's order, 0x + 64 hex. Made offline in the key ceremony
+   * (`docs/runbooks/pepper-key-ceremony.md`) and set by the founder. One per
+   * generation: it can't be rotated inside one. Its holder can link a passport
+   * to an account, so it is SOC 2 critical data. Read once per
+   * `evaluatePepper`, never logged. Unset until the ceremony.
+   */
+  PEPPER_KEY?: string;
 }

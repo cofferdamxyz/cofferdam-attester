@@ -4,7 +4,7 @@
 /**
  * Cofferdam Self attester Worker — entry point.
  *
- * Exposes three RPC methods. `signBind` returns an EIP-191 personal_sign over
+ * Exposes four RPC methods. `signBind` returns an EIP-191 personal_sign over
  * `NullifierRegistry.attesterMessageHash(...)` — but only after the Celo gate
  * has confirmed the proof's identity-commitment root, OFAC roots and date
  * against Self's own registry (decision 0004). `signCeremony` co-signs a
@@ -12,9 +12,11 @@
  * key, or through the `ceremony-attester` CDP account under
  * `CEREMONY_SIGNER=cdp` (decision 0090, E7); `signRebind` co-signs a
  * nullifier rebind (decision 0022) with the bind key over an epoch-bound
- * message. This Worker is the only place in the Cofferdam stack where either
- * private key, or the attester's CDP credentials, is ever deserialised; every
- * other surface reaches it through this binding.
+ * message; `evaluatePepper` salts a passport's identifier under the
+ * generation's pepper key, seeing one blinded point and nothing else (decision
+ * 0080, P1). This Worker is the only place in the Cofferdam stack where a
+ * private key of these, or the attester's CDP credentials, is ever
+ * deserialised; every other surface reaches it through this binding.
  *
  * Defense layers:
  *   1. `workers_dev: false` + `preview_urls: false` + zero routes → no public
@@ -48,8 +50,11 @@ import {
 import type { Env } from './env.js';
 import { prepareCeremonyRequest } from './ceremony.js';
 import { ceremonySigner, ceremonySignerSpecOf } from './ceremonySigner.js';
+import { evaluatePepper, loadPepperKey } from './pepper.js';
 import type {
   AttesterRpc,
+  EvaluatePepperRequest,
+  EvaluatePepperResponse,
   SignBindRequest,
   SignBindResponse,
   SignCeremonyRequest,
@@ -215,6 +220,28 @@ export default class CofferdamAttester extends WorkerEntrypoint<Env> implements 
       notBefore: prepared.notBefore.toString(),
       expiry: prepared.expiry.toString(),
     };
+  }
+
+  /**
+   * Evaluate the pepper on one blinded point (decision 0080, P1; build order
+   * step 3). The gate is the plane's: a genuine app on an attested device, and
+   * the quotas (App Integrity, step 2); this Worker checks the point and the
+   * key. It can't refuse a plane that skips that gate. The audit line is the
+   * outcome and nothing more: no point, no account, no device.
+   */
+  async evaluatePepper(req: EvaluatePepperRequest): Promise<EvaluatePepperResponse> {
+    let outcome = 'answered';
+    try {
+      const key = loadPepperKey(this.env.PEPPER_KEY, this.env.PEPPER_KEY_HASH);
+      return evaluatePepper(key, req?.blindedQuery);
+    } catch (err) {
+      outcome = err instanceof AttesterError ? err.code : 'PEPPER_FAILED';
+      // Anything unexpected (a library's message, which could quote a value) is replaced.
+      if (err instanceof AttesterError) throw err;
+      throw new AttesterError('PEPPER_FAILED', 'the evaluation failed', true);
+    } finally {
+      console.log(JSON.stringify({ kind: 'attester.evaluatePepper', environment: this.env.ENVIRONMENT, outcome }));
+    }
   }
 
   /** Read and validate the Celo pins. Malformed vars are operator errors, not caller errors. */

@@ -23,6 +23,8 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@taceo/poseidon2": "0.2.0",
     "viem": "2.51.3"
   },
   "devDependencies": {

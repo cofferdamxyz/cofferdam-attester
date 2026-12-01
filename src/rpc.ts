@@ -3,7 +3,8 @@
 
 /**
  * Public RPC contract for the Cofferdam attester Worker: the Self bind
- * co-sign (`signBind`) and the passkey ceremony co-sign (`signCeremony`).
+ * co-sign (`signBind`), the passkey ceremony co-sign (`signCeremony`) and the
+ * pepper's evaluation (`evaluatePepper`).
  *
  * This file is the source of truth for the wire shape consumers see over a
  * Cloudflare service binding. `cofferdam-api/src/services/attester.ts` keeps
@@ -149,6 +150,29 @@ export interface SignCeremonyResponse {
   readonly expiry: string;
 }
 
+/** A BabyJubJub point, 0x hex coordinates. */
+export interface PepperPoint {
+  readonly x: string;
+  readonly y: string;
+}
+
+/**
+ * Request payload for `evaluatePepper` (decision 0080, P1). The blinded point
+ * and nothing else: who asked, and whether they may, is the plane's to know
+ * (App Integrity and the quotas), never this Worker's.
+ */
+export interface EvaluatePepperRequest {
+  readonly blindedQuery: PepperPoint;
+}
+
+/** Response from `evaluatePepper`: the evaluation and its proof, in the shape the phone's Rust client reads. */
+export interface EvaluatePepperResponse {
+  readonly pk: PepperPoint;
+  readonly response_blinded: PepperPoint;
+  readonly dlog_e: string;
+  readonly dlog_s: string;
+}
+
 /**
  * The full RPC surface. `extends Rpc.WorkerEntrypointBranded` satisfies the
  * generic constraint on Cloudflare's `Service<T>` helper; the brand is purely
@@ -158,4 +182,5 @@ export interface AttesterRpc extends Rpc.WorkerEntrypointBranded {
   signBind(req: SignBindRequest): Promise<SignBindResponse>;
   signCeremony(req: SignCeremonyRequest): Promise<SignCeremonyResponse>;
   signRebind(req: SignRebindRequest): Promise<SignRebindResponse>;
+  evaluatePepper(req: EvaluatePepperRequest): Promise<EvaluatePepperResponse>;
 }

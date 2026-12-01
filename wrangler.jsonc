@@ -107,6 +107,9 @@
     "SELF_PASSPORT_REGISTRY_ADDRESS": "0x37F5CB8cB1f6B00aa768D8aA99F1A9289802A968"
   }
 
+  // PEPPER_KEY_HASH (decision 0080, P8) is unset until a generation's key
+  // ceremony: evaluatePepper then refuses with PEPPER_NOT_CONFIGURED.
+
   // Secrets — set via `wrangler secret put`. NOT in this file.
   //   ATTESTER_PRIVATE_KEY  — 0x-prefixed 32-byte secp256k1 key whose address
   //                           is allow-listed in SelfAttesterRegistry.

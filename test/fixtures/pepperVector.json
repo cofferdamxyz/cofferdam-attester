@@ -1,0 +1,34 @@
+{
+  "note": "The pepper's crossing vector (decision 0080, review of 2026-11-22, L8). Test scalar: it has never salted a passport and must never be a generation's key. Query 0x1234abcd, blinding factor 0x0123456789abcdef. Kept byte for byte in cofferdam-attester test/fixtures/pepperVector.json and cofferdam-app modules/zk-prover/rust/testdata/pepper-vector.json.",
+  "sk": "0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "key_hash": "0x046b31613edaefc5a49a7c3c84adc33e1c1739054eb8436c2a76171295803897",
+  "blinded_query": {
+    "x": "0xb7b63745e8d85997a382d6fc518889fc67f3c0fc9d79753ffa80b371eb2b4ae",
+    "y": "0x264b6beba085f039bde1667c1ccb54b0946338b6333248837a0703eb56a2dc8b"
+  },
+  "evaluator_answer": {
+    "pk": {
+      "x": "0xac7810005623ee07ae1a283388d0293cf8487dd14ae33bd31bd485b6c1d3c4e",
+      "y": "0x10768450386d794eccaa749301b415e95852589be2dabb9473269eabbae6f90b"
+    },
+    "response_blinded": {
+      "x": "0x8c3069013a10b0fa06f3956ac12411a9635c3b1c581012373feb7206db36da6",
+      "y": "0x9a00606e5ff9bf712ab39cc2bc94a08f2db2ccdef7413e49372609867ba884"
+    },
+    "dlog_e": "0x146fb5ff8b2d92eb33dff58d504c7a7bf2f1074de6ccefe9e8011527592a2d57",
+    "dlog_s": "0xb8b70d4ad4f814ec066d3c6a57affbedaa620ab9c7f8c2808bc08917cdc9e7"
+  },
+  "attester_answer": {
+    "pk": {
+      "x": "0xac7810005623ee07ae1a283388d0293cf8487dd14ae33bd31bd485b6c1d3c4e",
+      "y": "0x10768450386d794eccaa749301b415e95852589be2dabb9473269eabbae6f90b"
+    },
+    "response_blinded": {
+      "x": "0x8c3069013a10b0fa06f3956ac12411a9635c3b1c581012373feb7206db36da6",
+      "y": "0x9a00606e5ff9bf712ab39cc2bc94a08f2db2ccdef7413e49372609867ba884"
+    },
+    "dlog_e": "0x73ba8b37b595fb853cc5548c6e75f56e0da20fdd466186f3b9894c9f8364bc3",
+    "dlog_s": "0x29e081983651446d996f6d766c04e51c9d9a2a4408f7b34874b6a343ec606b7"
+  },
+  "output": "0x739a31b8031403d20551a05abe7fe81b9687b8de11a4917898f6c67d713c4d4"
+}
