@@ -61,12 +61,14 @@
     "NULLIFIER_REGISTRY_ADDRESS": "0xF025204964A355D3125CF15Bd606B8CFc92FbDB6",
 
     // ── Ceremony co-sign (decisions 0016 and 0090 item 5) ───────
-    // The form the accounts of this chain's generation verify. Base Sepolia's
-    // deployed generation verifies EIP-191 over the earlier ceremonyHash;
-    // the production generation (decision 0080) and the next Sepolia one
-    // verify the EIP-712 CeremonyAttestation, so this flips to "eip712" with
-    // CEREMONY_REGISTRY_ADDRESS when that generation deploys here.
-    "CEREMONY_SIGNATURE": "eip191",
+    // The form the accounts of this chain's current generation verify. Base
+    // Sepolia's v0.9 generation (workspace decision 0114, factory 0x925E…343E,
+    // deployed 2026-12-02) verifies the EIP-712 CeremonyAttestation under the
+    // registry below, which it pins as the v0.7 generation did; the v0.7
+    // generation's accounts (EIP-191 over the earlier ceremonyHash) move to it
+    // and need no ceremony after. The production generation (decision 0080)
+    // verifies EIP-712 too.
+    "CEREMONY_SIGNATURE": "eip712",
     // The generation's CofferdamCeremonyAttesterRegistry: the EIP-712
     // verifyingContract, and the registry every request must name. MUST stay
     // identical to the chain's CofferdamCeremonyAttesterRegistry in
