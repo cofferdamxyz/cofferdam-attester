@@ -15,12 +15,13 @@
     "url": "https://github.com/cofferdamxyz/cofferdam-attester/issues"
   },
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "cf workers types"
   },
   "dependencies": {
     "@noble/curves": "2.4.0",
@@ -30,8 +31,12 @@
   "devDependencies": {
     "@cloudflare/workers-types": "4.20260530.1",
     "@types/node": "26.2.0",
+    "cf": "1.1.0",
     "typescript": "5.9.3",
     "vitest": "4.1.6",
-    "wrangler": "4.154.0"
+    "wrangler": "4.171.0"
+  },
+  "engines": {
+    "node": "^24.22.0"
   }
 }

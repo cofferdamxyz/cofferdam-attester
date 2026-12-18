@@ -21,11 +21,11 @@ The hard-recovery co-sign of decision 0023 is not built yet. There is no Cofferd
   before a commit.
 - Secrets (`ATTESTER_PRIVATE_KEY`, `CEREMONY_ATTESTER_PRIVATE_KEY`, and under
   `CEREMONY_SIGNER=cdp` the attester project's `CDP_API_KEY_ID`,
-  `CDP_API_KEY_SECRET`, `CDP_WALLET_SECRET`, and `PEPPER_KEY`, which only the key ceremony makes) enter only through `wrangler secret put`,
-  never `wrangler.jsonc`, tests or docs. Tests use throwaway keys and a fake CDP.
+  `CDP_API_KEY_SECRET`, `CDP_WALLET_SECRET`, and `PEPPER_KEY`, which only the key ceremony makes) enter only through `npx wrangler secret put <NAME> --name cofferdam-attester`,
+  never `cloudflare.config.ts`, tests or docs. Tests use throwaway keys and a fake CDP.
   Under `cdp` nothing falls back to the raw key, and only the EIP-712 form signs.
   `src/cdp/auth.ts` is a copy of `cofferdam-api/src/services/cdp/auth.ts`: fix both. The deployment runs
-  `ENVIRONMENT=staging`; `.dev.vars` sets `development` for `wrangler dev`.
+  `ENVIRONMENT=staging`; `.dev.vars` sets `development` for `cf dev`.
 - Deploys run from the Mac with the workspace `.envrc` sourced (Cofferdam Inc.
   Cloudflare account), never from a cloud session; no hardcoded `account_id`.
   Runbook: `docs/runbooks/cloudflare-deploys.md` in the workspace.
