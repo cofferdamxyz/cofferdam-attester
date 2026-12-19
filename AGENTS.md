@@ -27,7 +27,9 @@ The hard-recovery co-sign of decision 0023 is not built yet. There is no Cofferd
   `src/cdp/auth.ts` is a copy of `cofferdam-api/src/services/cdp/auth.ts`: fix both. The deployment runs
   `ENVIRONMENT=staging`; `.dev.vars` sets `development` for `cf dev`.
 - Deploys run from the Mac with the workspace `.envrc` sourced (Cofferdam Inc.
-  Cloudflare account), never from a cloud session; no hardcoded `account_id`.
+  Cloudflare account). Workspace decision 0143 allows an approved deployment
+  of existing Sepolia Worker versions through a scoped VPS deployment job.
+  No hardcoded `account_id`.
   Runbook: `docs/runbooks/cloudflare-deploys.md` in the workspace.
 - A change to the RPC shape or the gate walks `README.md`, the caller in
   `cofferdam-api` and the workspace `docs/architecture/plane.md` in the same pass.
