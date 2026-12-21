@@ -8,7 +8,7 @@ const rpHash = '0x97fcbdd1fedabb8d55e8a079c29210d217ba12d92837618f0331c027b488ec
 
 // Check the exact assertion consumed by the dev authority. This gate supplements
 // on-chain verification. It never issues a ceremony signature or signs a digest.
-export function matchesPixel(signature: Hex): boolean {
+export function matchesDev(signature: Hex): boolean {
   try {
     if (!isHex(signature, { strict: true }) || signature.length > 8194 || signature.length % 2) return false;
     const decoded = decodeAbiParameters(fields, signature);
