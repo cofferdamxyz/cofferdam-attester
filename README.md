@@ -73,3 +73,10 @@ Design documentation lives in the cofferdam workspace repository under `docs/` a
 ## License
 
 Apache License 2.0. Copyright 2026 Cofferdam Inc. See `LICENSE` and `NOTICE`.
+
+### Private development attester
+
+The separate config in `dev/wrangler.jsonc` has no ingress or signing secrets.
+Its RPC verifies the Android assertion against the isolated Base Sepolia module.
+It does not enable Self, passport, pepper, recovery or additional-key signing.
+Run `yarn vitest run test/dev.test.ts` and `yarn typecheck`.
