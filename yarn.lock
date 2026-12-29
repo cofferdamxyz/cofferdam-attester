@@ -89,10 +89,10 @@
   resolved "https://registry.yarnpkg.com/@cloudflare/workerd-windows-64/-/workerd-windows-64-1.20261216.1.tgz#5103eae9009727cbad344824cede2521bdc5c0d4"
   integrity sha512-vMyI14LGhWcsybnwvDnljGclj0InGN9THPcDeFndl+f+RS2v7CivM9ytk+gZdEfYb0t2XW8FcdVq0oLSadpJzg==
 
-"@cloudflare/workers-types@4.20260530.1":
-  version "4.20260530.1"
-  resolved "https://registry.yarnpkg.com/@cloudflare/workers-types/-/workers-types-4.20260530.1.tgz#21c725332d71ed2af6f4982a4601ed95d1e32995"
-  integrity sha512-H0BcFCJqqDwoDUY88mv3qJuA3DUdnMmtUdsHRrEZY+SRhXOK8TyFqFb+iS7A/84+qzpTFmFzWo6JN9tVALO2nw==
+"@cloudflare/workers-types@5.20261028.1":
+  version "5.20261028.1"
+  resolved "https://registry.yarnpkg.com/@cloudflare/workers-types/-/workers-types-5.20261028.1.tgz#5fa614e93170c6edc78da3d24fd54b50b6f5a0a0"
+  integrity sha512-a0Ceo9MtNZej9s7iZAvYD0txFXlFb1le4rhJ+x4mrC02hsXy4T0RHCqpX1zEOnrI1504Ro8HwJQtKMh2/MVDCw==
 
 "@cloudflare/workers-types@5.20261216.1":
   version "5.20261216.1"
